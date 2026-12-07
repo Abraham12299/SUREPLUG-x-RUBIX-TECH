@@ -241,7 +241,7 @@
       <div class="rounded-2xl border border-line p-5">
         <p class="text-3xl font-black text-line">04</p>
         <p class="mt-2 font-extrabold">We confirm &amp; ship</p>
-        <p class="mt-1 text-sm text-neutral-600">Our team confirms your order on WhatsApp, then it's on the way.</p>
+        <p class="mt-1 text-sm text-neutral-600">Your order lands on our WhatsApp instantly. We confirm, then ship.</p>
       </div>
     </div>
   </section>
@@ -256,7 +256,13 @@
       <p class="kicker">SurePlug control room</p>
       <h1 class="mt-1 text-2xl sm:text-3xl font-black tracking-tight">Admin Dashboard</h1>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="exportOrders" class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-emerald-500 hover:text-emerald-700 transition">
+        Export orders
+      </button>
+      <button id="exportCustomers" class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-emerald-500 hover:text-emerald-700 transition">
+        Export customers
+      </button>
       <button id="resetDemo" class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">
         Reset demo data
       </button>
@@ -286,7 +292,7 @@
     <div>
       <p class="kicker">Inventory &amp; restock manager</p>
       <h2 class="mt-1 text-xl font-black tracking-tight">Live stock control</h2>
-      <p class="mt-1 text-sm text-neutral-500">Adjust stock, log a restock batch, and edit the public restock timeline in real time.</p>
+      <p class="mt-1 text-sm text-neutral-500">Adjust stock, log a restock batch, edit the public restock timeline, and manage product images.</p>
     </div>
     <div id="inventoryList" class="mt-4 space-y-3"></div>
   </section>
@@ -401,6 +407,145 @@
      class="fixed z-[60] bottom-5 left-1/2 -translate-x-1/2 opacity-0 translate-y-3 pointer-events-none px-4 py-3 rounded-full text-sm font-semibold shadow-2xl transition-all duration-300 bg-ink text-white">
 </div>
 
+<!-- ============================ ADMIN PIN MODAL ============================ -->
+<div id="pinModal" class="hidden fixed inset-0 z-[75]">
+  <div class="absolute inset-0 bg-black/60" data-pin-close></div>
+  <div class="relative h-full w-full flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
+      <p class="kicker">Restricted</p>
+      <h2 class="mt-1 text-xl font-black">Admin access</h2>
+      <p class="mt-1 text-sm text-neutral-500">Enter the admin PIN to manage products, orders and stock.</p>
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"
+             class="mt-4 w-full rounded-xl border border-line px-4 py-3 text-center text-lg tracking-[0.5em] outline-none focus:border-ink">
+      <div class="mt-4 flex gap-2">
+        <button id="pinCancel" type="button" class="flex-1 rounded-full border border-line py-3 text-[10px] font-black uppercase tracking-widest hover:border-ink">Cancel</button>
+        <button id="pinSubmit" type="button" class="flex-1 rounded-full bg-ink text-white py-3 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800">Unlock</button>
+      </div>
+      <p class="mt-3 text-center text-[10px] text-neutral-400">Demo PIN: 2468 — change <code>ADMIN_PIN</code> in the script.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ PRODUCT EDITOR ============================ -->
+<div id="productModal" class="hidden fixed inset-0 z-[70]">
+  <div class="absolute inset-0 bg-black/50" data-pe-close></div>
+
+  <div class="relative h-full w-full flex items-center justify-center p-3 sm:p-6">
+    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto no-scrollbar bg-white rounded-2xl shadow-2xl">
+
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-white px-5 py-4">
+        <div>
+          <p class="kicker">Admin · catalog</p>
+          <h2 id="peTitle" class="text-lg font-black leading-tight">Edit product</h2>
+        </div>
+        <button id="peClose" type="button" class="w-9 h-9 grid place-items-center rounded-full hover:bg-paper text-lg leading-none">✕</button>
+      </div>
+
+      <div class="p-5 space-y-5">
+
+        <div class="grid sm:grid-cols-[140px_1fr] gap-4">
+          <div>
+            <div id="peImagePreview" class="aspect-square rounded-xl border border-line teebg p-3"></div>
+            <p id="peImageNote" class="mt-2 text-[10px] text-neutral-500 leading-snug"></p>
+          </div>
+
+          <div class="space-y-2">
+            <p class="kicker">Product image</p>
+            <input id="peImageUrl" type="url" placeholder="Paste image URL (https://...)"
+                   class="w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink transition">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest cursor-pointer hover:border-ink transition">
+                Upload file
+                <input id="peImageFile" type="file" accept="image/*" class="hidden">
+              </label>
+              <button id="peImageClear" type="button"
+                      class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">
+                Remove image
+              </button>
+            </div>
+            <p class="text-[10px] text-neutral-400 leading-snug">
+              Uploads are resized to 900px and stored in this browser. Browsers cap storage around 5 MB — use a URL for production images.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="block">
+            <span class="kicker">Name</span>
+            <input id="peName" type="text" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink">
+          </label>
+          <label class="block">
+            <span class="kicker">Tagline</span>
+            <input id="peTag" type="text" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink">
+          </label>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="block">
+            <span class="kicker">Retail price (GH₵)</span>
+            <input id="peRetail" type="number" min="0" step="1" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink">
+          </label>
+          <label class="block">
+            <span class="kicker">Wholesale price (GH₵)</span>
+            <input id="peWholesale" type="number" min="0" step="1" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink">
+          </label>
+        </div>
+
+        <label class="flex items-center gap-2 text-sm font-bold">
+          <input id="peWholesaleOnly" type="checkbox" class="accent-black w-4 h-4">
+          Wholesale only (enforces 12 pc minimum)
+        </label>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <label class="block">
+            <span class="kicker">Stock remaining</span>
+            <input id="peStock" type="number" min="0" step="1" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink">
+          </label>
+          <label class="block">
+            <span class="kicker">Initial / total stock</span>
+            <input id="peInitial" type="number" min="0" step="1" class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink">
+          </label>
+          <label class="block">
+            <span class="kicker">Colour</span>
+            <input id="peColor" type="color" class="mt-1 w-full h-[42px] rounded-xl border border-line px-1 py-1 bg-white">
+          </label>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="block">
+            <span class="kicker">Restock timeline text</span>
+            <input id="peRestock" type="text" placeholder="e.g. Next shipment in 5 days"
+                   class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink">
+          </label>
+          <label class="block">
+            <span class="kicker">Swatches (comma-separated hex)</span>
+            <input id="peSwatches" type="text" placeholder="#1C1C1C, #F2F0EA"
+                   class="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-ink">
+          </label>
+        </div>
+      </div>
+
+      <div class="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 border-t border-line bg-white px-5 py-4">
+        <button id="peDelete" type="button"
+                class="hidden rounded-full border border-line px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">
+          Delete product
+        </button>
+        <div class="ml-auto flex gap-2">
+          <button id="peCancel" type="button"
+                  class="rounded-full border border-line px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">
+            Cancel
+          </button>
+          <button id="peSave" type="button"
+                  class="rounded-full bg-ink text-white px-5 py-2.5 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">
+            Save product
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 <script>
 /* ==================================================================
    SurePlug E-Commerce & Online Shop
@@ -409,15 +554,16 @@
    ================================================================== */
 
 /* ---------- CONFIG (edit these) ---------- */
-const STORAGE_KEY   = 'sureplug.state.v1';
-const TIER_MIN      = 12;                     // wholesale threshold
-const RUBIX_DISCOUNT = 3;                     // GH₵ off per shirt with RUBIX
-const MOMO_NUMBER   = '024 123 4567';         // <-- your MoMo number
-const MOMO_NAME     = 'SurePlug Ghana';       // <-- your MoMo account name
-const WHATSAPP_NUM  = '233241234567';         // <-- your WhatsApp number (no +)
+const STORAGE_KEY    = 'sureplug.state.v1';
+const TIER_MIN       = 12;                     // wholesale threshold
+const RUBIX_DISCOUNT = 3;                      // GH₵ off per shirt with RUBIX
+const MOMO_NUMBER    = '024 123 4567';         // <-- your MoMo number
+const MOMO_NAME      = 'SurePlug Ghana';       // <-- your MoMo account name
+const WHATSAPP_NUM   = '233273055333';         // +233 27 305 5333
+const ADMIN_PIN      = '2468';                 // <-- change this
 
 /* ---------- PRODUCT SEED ----------
-   To use real photos later, add:  image: 'https://your-cdn.com/tee.jpg'
+   To use real photos, add:  image: 'https://your-cdn.com/tee.jpg'
    to any product below. Placeholder tee art is used when image is empty.
 ------------------------------------- */
 const PRODUCT_SEED = [
@@ -488,7 +634,7 @@ function newOrderId() {
   return 'SP-' + s;
 }
 
-/* ---------- ORDER MATH (shared by storefront + admin) ---------- */
+/* ---------- ORDER MATH ---------- */
 function computeLines(products, rawItems) {
   return rawItems.map(({ productId, qty }) => {
     const p = products.find(x => x.id === productId);
@@ -583,7 +729,13 @@ if (!state) {
 }
 
 function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
+  } catch (err) {
+    toast('Browser storage full — try a URL instead of an upload', 'error');
+    return false;
+  }
 }
 
 const getProduct = id => state.products.find(p => p.id === id);
@@ -628,7 +780,7 @@ function toast(msg, type = 'success') {
 /* ==================================================================
    STOREFRONT RENDERING
    ================================================================== */
-let cardQty = {};   // per-card quantity selections (in-memory)
+let cardQty = {};
 
 function renderHero() {
   const el = $('#heroTee');
@@ -744,7 +896,6 @@ function renderProducts() {
 function renderCart() {
   const { lines, shirts, subtotal, discount, total } = cartTotals();
 
-  /* items */
   const itemsEl = $('#cartItems');
   if (itemsEl) {
     if (!lines.length) {
@@ -774,10 +925,13 @@ function cartLineHTML(l) {
   const p   = l.product;
   const min = p.wholesaleOnly ? TIER_MIN : 1;
   const toWholesale = (!l.wholesale && p.wholesale != null) ? (TIER_MIN - l.qty) : 0;
+  const thumb = p.image
+    ? `<img src="${esc(p.image)}" alt="" class="w-full h-full object-contain">`
+    : teeSVG(p.color);
 
   return `
   <div class="flex gap-3 py-4 border-b border-line last:border-0">
-    <div class="w-16 h-16 shrink-0 rounded-xl bg-paper p-1.5">${teeSVG(p.color)}</div>
+    <div class="w-16 h-16 shrink-0 rounded-xl bg-paper p-1.5 overflow-hidden">${thumb}</div>
 
     <div class="flex-1 min-w-0">
       <div class="flex items-start justify-between gap-2">
@@ -890,11 +1044,9 @@ function updateCartBadge() {
 function addToCart(productId, qty) {
   const p = getProduct(productId);
   if (!p) return;
-
   if (p.stock <= 0) { toast('This item is restocking soon', 'error'); return; }
 
   const min = p.wholesaleOnly ? TIER_MIN : 1;
-
   if (p.wholesaleOnly && p.stock < TIER_MIN) {
     toast('Not enough stock to meet the 12 pc minimum', 'error');
     return;
@@ -954,7 +1106,7 @@ function applyRubix() {
 }
 
 /* ==================================================================
-   CHECKOUT
+   WHATSAPP + CHECKOUT
    ================================================================== */
 function buildWhatsAppMessage(o) {
   const lines = o.items
@@ -1003,7 +1155,6 @@ function paymentBlock(order) {
         </p>
       </div>`;
   }
-
   return `
     <div class="rounded-2xl bg-paper border border-line p-4">
       <p class="text-[9px] uppercase tracking-[0.2em] text-neutral-500 font-black">Pay on delivery</p>
@@ -1061,19 +1212,19 @@ function showConfirmation(order) {
       </div>
     </div>
 
-    <a href="${whatsappLink(order)}" target="_blank" rel="noopener"
-       class="mt-4 flex items-center justify-center gap-2 w-full rounded-full bg-[#25D366] text-white py-3.5
-              text-[11px] font-black uppercase tracking-[0.16em] hover:brightness-95 transition">
+    <button type="button" data-done-whatsapp="${order.id}"
+            class="mt-4 flex items-center justify-center gap-2 w-full rounded-full bg-[#25D366] text-white py-3.5
+                   text-[11px] font-black uppercase tracking-[0.16em] hover:brightness-95 transition">
       <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor">
         <path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4Z"/>
         <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/>
       </svg>
-      Send order summary via WhatsApp
-    </a>
+      Done — Send order on WhatsApp
+    </button>
 
     <button type="button" onclick="closeCart()"
             class="mt-2 w-full rounded-full border border-line py-3 text-[11px] font-black uppercase tracking-[0.16em] hover:border-ink transition">
-      Continue shopping
+      Back to shop
     </button>`;
 }
 
@@ -1083,7 +1234,6 @@ function placeOrder(e) {
   const { lines } = cartTotals();
   if (!lines.length) { toast('Your cart is empty', 'error'); return; }
 
-  /* stock guard */
   for (const l of lines) {
     if (l.qty > l.product.stock) {
       toast(`Only ${l.product.stock} pcs of ${l.product.name} left`, 'error');
@@ -1115,7 +1265,6 @@ function placeOrder(e) {
   state.cart = { items: [], rubix: false };
   save();
 
-  /* reset form fields */
   $('#orderForm')?.reset();
 
   renderProducts();
@@ -1124,7 +1273,13 @@ function placeOrder(e) {
   if (adminOpen) renderAdmin();
 
   showConfirmation(order);
-  toast(`Order ${order.id} created — pending confirmation`);
+
+  try {
+    const win = window.open(whatsappLink(order), '_blank', 'noopener');
+    if (!win) toast('Pop-up blocked — tap "Done — Send order on WhatsApp"');
+  } catch {}
+
+  toast(`Order ${order.id} created — opening WhatsApp`);
 }
 
 /* ==================================================================
@@ -1134,7 +1289,6 @@ function openCart() {
   const drawer  = $('#cartDrawer');
   const overlay = $('#drawerOverlay');
 
-  /* always start on the cart view */
   $('#cartConfirm')?.classList.add('hidden');
   $('#cartMain')?.classList.remove('hidden');
 
@@ -1177,7 +1331,6 @@ function renderAdmin() {
   const pending     = state.orders.filter(o => o.status === 'pending').length;
   const rubixOrders = state.orders.filter(o => o.rubix).length;
 
-  /* KPIs */
   const kpis = $('#kpis');
   if (kpis) {
     kpis.innerHTML = `
@@ -1188,7 +1341,6 @@ function renderAdmin() {
     `;
   }
 
-  /* Orders */
   const list = $('#ordersList');
   if (list) {
     list.innerHTML = state.orders.length
@@ -1291,24 +1443,50 @@ function renderInventory() {
   const el = $('#inventoryList');
   if (!el) return;
 
-  el.innerHTML = state.products.map(p => {
-    const pct = p.initial > 0 ? Math.max(0, Math.min(100, (p.stock / p.initial) * 100)) : 0;
+  const header = `
+    <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed border-line bg-paper/50 p-3">
+      <p class="text-[11px] font-bold text-neutral-600">
+        ${state.products.length} products · edits go live on the storefront instantly
+      </p>
+      <button type="button" data-new-product
+              class="rounded-full bg-ink text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">
+        + Add product
+      </button>
+    </div>`;
+
+  const rows = state.products.map(p => {
+    const pct   = p.initial > 0 ? Math.max(0, Math.min(100, (p.stock / p.initial) * 100)) : 0;
+    const thumb = p.image
+      ? `<img src="${esc(p.image)}" alt="" class="w-full h-full object-contain">`
+      : teeSVG(p.color);
 
     return `
     <div class="rounded-2xl border border-line bg-white p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="min-w-0">
-          <p class="font-extrabold text-sm">${esc(p.name)}</p>
-          <p class="text-[11px] text-neutral-500">
-            ${p.stock} of ${p.initial} pcs left ·
-            ${p.wholesaleOnly ? 'Wholesale only (MOQ 12)' : `Retail ${money(p.retail)} / Wholesale ${money(p.wholesale)}`}
-          </p>
-          <div class="mt-2 h-1.5 w-44 rounded-full bg-line overflow-hidden">
-            <div class="h-full ${p.stock === 0 ? 'bg-red-500' : pct <= 15 ? 'bg-amber-500' : 'bg-emerald-600'} transition-all"
-                 style="width:${pct}%"></div>
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-14 h-14 shrink-0 rounded-xl bg-paper p-1.5 overflow-hidden">${thumb}</div>
+          <div class="min-w-0">
+            <p class="font-extrabold text-sm">${esc(p.name)}</p>
+            <p class="text-[11px] text-neutral-500">
+              ${p.stock} of ${p.initial} pcs left ·
+              ${p.wholesaleOnly
+                ? 'Wholesale only (MOQ 12)'
+                : `Retail ${p.retail != null ? money(p.retail) : '—'} / Wholesale ${money(p.wholesale)}`}
+            </p>
+            <div class="mt-2 h-1.5 w-40 rounded-full bg-line overflow-hidden">
+              <div class="h-full ${p.stock === 0 ? 'bg-red-500' : pct <= 15 ? 'bg-amber-500' : 'bg-emerald-600'} transition-all"
+                   style="width:${pct}%"></div>
+            </div>
           </div>
         </div>
-        <span class="pill ${p.stock === 0 ? 'pill-red' : ''}">${p.stock} in stock</span>
+
+        <div class="flex items-center gap-2">
+          <span class="pill ${p.stock === 0 ? 'pill-red' : ''}">${p.stock} in stock</span>
+          <button type="button" data-edit-product="${p.id}"
+                  class="rounded-full border border-line px-3 py-1.5 text-[10px] font-black uppercase tracking-widest hover:border-ink transition">
+            Edit
+          </button>
+        </div>
       </div>
 
       <div class="mt-3 grid gap-2 sm:grid-cols-3">
@@ -1339,9 +1517,11 @@ function renderInventory() {
       </div>
     </div>`;
   }).join('');
+
+  el.innerHTML = header + rows;
 }
 
-/* ---------- Admin actions ---------- */
+/* ---------- Admin order actions ---------- */
 function confirmOrder(id) {
   const o = state.orders.find(x => x.id === id);
   if (!o || o.status !== 'pending') return;
@@ -1378,7 +1558,7 @@ function cancelOrder(id) {
   toast(`Order ${o.id} cancelled`, 'error');
 }
 
-/* ---------- View switching ---------- */
+/* ---------- View switching (with PIN gate) ---------- */
 function openAdmin() {
   adminOpen = true;
   $('#storeView')?.classList.add('hidden');
@@ -1402,7 +1582,355 @@ function openStore() {
 }
 
 function toggleAdmin() {
-  adminOpen ? openStore() : openAdmin();
+  if (adminOpen) { openStore(); return; }
+  if (sessionStorage.getItem('sureplug.admin') === 'ok') { openAdmin(); return; }
+  openPinModal();
+}
+
+/* ==================================================================
+   ADMIN PIN GATE
+   ================================================================== */
+function openPinModal() {
+  const input = $('#pinInput');
+  if (input) input.value = '';
+  $('#pinModal')?.classList.remove('hidden');
+  setTimeout(() => input?.focus(), 60);
+}
+function closePinModal() { $('#pinModal')?.classList.add('hidden'); }
+
+function submitPin() {
+  const v = ($('#pinInput')?.value || '').trim();
+  if (v === ADMIN_PIN) {
+    sessionStorage.setItem('sureplug.admin', 'ok');
+    closePinModal();
+    openAdmin();
+    toast('Admin unlocked');
+  } else {
+    toast('Wrong PIN', 'error');
+    const input = $('#pinInput');
+    if (input) { input.value = ''; input.focus(); }
+  }
+}
+
+/* ==================================================================
+   ADMIN PRODUCT EDITOR (image upload + fields)
+   ================================================================== */
+let editingProductId = null;
+let pendingImage = '';
+
+const peVal = id => (document.getElementById(id)?.value || '').trim();
+
+function fileToDataURL(file, maxDim = 900, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let { width: w, height: h } = img;
+        const scale = Math.min(1, maxDim / Math.max(w, h));
+        w = Math.round(w * scale);
+        h = Math.round(h * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleImageFile(file) {
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { toast('Choose an image file', 'error'); return; }
+  if (file.size > 12 * 1024 * 1024)    { toast('Image too large (max 12 MB)', 'error'); return; }
+
+  try {
+    const dataUrl = await fileToDataURL(file);
+    const kb = Math.round(dataUrl.length * 0.75 / 1024);
+    if (kb > 900) { toast('Image is still too big — try a smaller one or use a URL', 'error'); return; }
+    pendingImage = dataUrl;
+    const url = $('#peImageUrl');
+    if (url) url.value = '';
+    renderImagePreview();
+    toast('Image attached — now save the product');
+  } catch {
+    toast('Could not read that image', 'error');
+  }
+}
+
+function renderImagePreview() {
+  const box = $('#peImagePreview');
+  if (!box) return;
+
+  const color = $('#peColor')?.value || '#1C1C1C';
+  box.innerHTML = pendingImage
+    ? `<img src="${esc(pendingImage)}" alt="Preview" class="w-full h-full object-contain">`
+    : teeSVG(color);
+
+  const note = $('#peImageNote');
+  if (note) {
+    note.textContent = pendingImage
+      ? `Attached · ~${Math.round(pendingImage.length * 0.75 / 1024)} KB stored in this browser`
+      : 'No image — the placeholder tee will show. Paste a URL or upload a file.';
+  }
+}
+
+function syncWholesaleOnly() {
+  const on = $('#peWholesaleOnly')?.checked;
+  const retail = $('#peRetail');
+  if (!retail) return;
+  retail.disabled = !!on;
+  retail.classList.toggle('opacity-40', !!on);
+  retail.classList.toggle('cursor-not-allowed', !!on);
+  if (on) retail.value = '';
+}
+
+function openProductEditor(id) {
+  editingProductId = id || null;
+  const p = id ? getProduct(id) : null;
+
+  const data = p || {
+    name: '', tag: '', retail: 60, wholesale: 55, wholesaleOnly: false,
+    initial: 100, stock: 100, restock: 'Next shipment in 7 days',
+    color: '#1C1C1C', swatches: ['#1C1C1C', '#F2F0EA'], image: ''
+  };
+
+  pendingImage = data.image || '';
+
+  $('#peTitle').textContent = p ? 'Edit product' : 'New product';
+  $('#peName').value        = data.name;
+  $('#peTag').value         = data.tag || '';
+  $('#peRetail').value      = data.retail ?? '';
+  $('#peWholesale').value   = data.wholesale ?? '';
+  $('#peWholesaleOnly').checked = !!data.wholesaleOnly;
+  $('#peStock').value       = data.stock;
+  $('#peInitial').value     = data.initial;
+  $('#peRestock').value     = data.restock || '';
+  $('#peColor').value       = /^#[0-9a-f]{6}$/i.test(data.color || '') ? data.color : '#1C1C1C';
+  $('#peSwatches').value    = (data.swatches || []).join(', ');
+  $('#peImageUrl').value    = /^https?:\/\//i.test(data.image || '') ? data.image : '';
+  $('#peImageFile').value   = '';
+  $('#peDelete').classList.toggle('hidden', !p);
+
+  syncWholesaleOnly();
+  renderImagePreview();
+
+  $('#productModal')?.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+  setTimeout(() => $('#peName')?.focus(), 60);
+}
+
+function closeProductEditor() {
+  $('#productModal')?.classList.add('hidden');
+  document.body.classList.remove('overflow-hidden');
+  editingProductId = null;
+  pendingImage = '';
+}
+
+function sanitizeCart() {
+  state.cart.items = state.cart.items.filter(it => {
+    const p = getProduct(it.productId);
+    if (!p || p.stock <= 0) return false;
+
+    const min = p.wholesaleOnly ? TIER_MIN : 1;
+    it.qty = Math.min(it.qty, p.stock);
+    if (it.qty < min) {
+      if (p.stock >= min) it.qty = min;
+      else return false;
+    }
+    return true;
+  });
+
+  save();
+  renderCart();
+  updateCartBadge();
+}
+
+function saveProduct() {
+  const name          = peVal('peName');
+  const wholesale     = Number(peVal('peWholesale'));
+  const wholesaleOnly = $('#peWholesaleOnly').checked;
+  const retailRaw     = peVal('peRetail');
+
+  if (name.length < 2) { toast('Enter a product name', 'error'); return; }
+  if (!Number.isFinite(wholesale) || wholesale <= 0) {
+    toast('Enter a valid wholesale price', 'error'); return;
+  }
+
+  let retail = null;
+  if (!wholesaleOnly && retailRaw !== '') {
+    retail = Number(retailRaw);
+    if (!Number.isFinite(retail) || retail <= 0) {
+      toast('Retail price must be a positive number', 'error'); return;
+    }
+  }
+
+  let stock   = Math.max(0, Math.floor(Number(peVal('peStock')) || 0));
+  let initial = Math.max(0, Math.floor(Number(peVal('peInitial')) || 0));
+  if (initial < stock) initial = stock;
+  if (initial === 0 && stock === 0) initial = 1;
+
+  const swatches = peVal('peSwatches')
+    .split(',')
+    .map(s => s.trim())
+    .filter(s => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(s));
+
+  const payload = {
+    name,
+    tag: peVal('peTag') || 'Blank apparel',
+    retail,
+    wholesale,
+    wholesaleOnly,
+    stock,
+    initial,
+    restock: peVal('peRestock') || 'Restock date to be announced',
+    color: $('#peColor').value || '#1C1C1C',
+    swatches: swatches.length ? swatches : [$('#peColor').value || '#1C1C1C'],
+    image: pendingImage || ''
+  };
+
+  const wasEdit = !!editingProductId;
+
+  if (wasEdit) {
+    const p = getProduct(editingProductId);
+    if (!p) { toast('Product not found', 'error'); return; }
+    Object.assign(p, payload);
+  } else {
+    state.products.push({ id: 'p' + Date.now().toString(36), ...payload });
+  }
+
+  if (save() === false) return;
+
+  closeProductEditor();
+  sanitizeCart();
+  renderProducts();
+  renderAdmin();
+  toast(wasEdit ? 'Product updated — storefront refreshed' : 'Product added');
+}
+
+function deleteProduct(id) {
+  const p = getProduct(id);
+  if (!p) return;
+  if (!confirm(`Delete "${p.name}"?\n\nIt will be removed from the storefront and any open carts.`)) return;
+
+  state.products = state.products.filter(x => x.id !== id);
+  save();
+
+  closeProductEditor();
+  sanitizeCart();
+  renderProducts();
+  renderAdmin();
+  toast('Product deleted');
+}
+
+/* ==================================================================
+   CSV EXPORTS — opens directly in Excel / Google Sheets / Numbers
+   ================================================================== */
+function csvEscape(v) {
+  const s = String(v ?? '');
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function downloadCSV(filename, rows) {
+  const csv  = rows.map(r => r.map(csvEscape).join(',')).join('\r\n');
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function exportOrdersCSV() {
+  if (!state.orders.length) { toast('No orders to export yet', 'error'); return; }
+
+  const header = [
+    'Order ID', 'Date', 'Customer', 'Phone', 'Location',
+    'Items', 'Shirts', 'Subtotal (GHS)', 'RUBIX Discount (GHS)',
+    'Total (GHS)', 'Payment', 'RUBIX Used', 'Status'
+  ];
+
+  const statusLabel = s => s === 'sold' ? 'Confirmed / Sold' : s === 'pending' ? 'Pending' : 'Cancelled';
+
+  const rows = state.orders.map(o => [
+    o.id,
+    new Date(o.createdAt).toLocaleString('en-GB'),
+    o.customer.name,
+    o.customer.phone,
+    o.customer.location,
+    o.items.map(l => `${l.name} x${l.qty} (${l.tier})`).join(' | '),
+    o.shirtCount,
+    o.subtotal.toFixed(2),
+    o.discount.toFixed(2),
+    o.total.toFixed(2),
+    o.payment === 'momo' ? 'Mobile Money' : 'Pay on Delivery',
+    o.rubix ? 'Yes' : 'No',
+    statusLabel(o.status)
+  ]);
+
+  downloadCSV(`sureplug-orders-${new Date().toISOString().slice(0, 10)}.csv`, [header, ...rows]);
+  toast(`${state.orders.length} orders exported`);
+}
+
+function exportCustomersCSV() {
+  if (!state.orders.length) { toast('No customer data yet', 'error'); return; }
+
+  const byPhone = new Map();
+
+  state.orders.forEach(o => {
+    const key = (o.customer.phone || '').replace(/\D/g, '') || o.customer.phone;
+    const row = byPhone.get(key);
+
+    if (!row) {
+      byPhone.set(key, {
+        name: o.customer.name,
+        phone: o.customer.phone,
+        location: o.customer.location,
+        orders: 1,
+        pendingOrders: o.status === 'pending' ? 1 : 0,
+        shirts: o.shirtCount,
+        spend: o.status === 'sold' ? o.total : 0,
+        first: o.createdAt,
+        last: o.createdAt
+      });
+    } else {
+      row.orders += 1;
+      if (o.status === 'pending') row.pendingOrders += 1;
+      row.shirts += o.shirtCount;
+      if (o.status === 'sold') row.spend += o.total;
+      row.last = Math.max(row.last, o.createdAt);
+    }
+  });
+
+  const header = [
+    'Name', 'Phone', 'Location', 'Orders', 'Pending Orders',
+    'Total Shirts', 'Total Spend (GHS)', 'First Order', 'Last Order'
+  ];
+
+  const rows = Array.from(byPhone.values()).map(c => [
+    c.name,
+    c.phone,
+    c.location,
+    c.orders,
+    c.pendingOrders,
+    c.shirts,
+    c.spend.toFixed(2),
+    new Date(c.first).toLocaleDateString('en-GB'),
+    new Date(c.last).toLocaleDateString('en-GB')
+  ]);
+
+  downloadCSV(`sureplug-customers-${new Date().toISOString().slice(0, 10)}.csv`, [header, ...rows]);
+  toast(`${byPhone.size} customers exported`);
 }
 
 /* ==================================================================
@@ -1429,7 +1957,7 @@ function bindEvents() {
     }
   });
 
-  /* ---- product grid: steppers, qty, add ---- */
+  /* ---- product grid ---- */
   $('#productGrid')?.addEventListener('click', e => {
     const stepBtn = e.target.closest('[data-step]');
     if (stepBtn) {
@@ -1458,29 +1986,24 @@ function bindEvents() {
   $('#productGrid')?.addEventListener('change', e => {
     const input = e.target.closest('[data-qty]');
     if (!input) return;
-
     const id = input.dataset.id;
     const p  = getProduct(id);
     if (!p) return;
-
     const min = p.wholesaleOnly ? TIER_MIN : 1;
     const max = Math.max(min, p.stock);
     let v = Math.floor(Number(input.value)) || min;
     v = Math.max(min, Math.min(max, v));
-
     cardQty[id] = v;
     input.value = v;
   });
 
-  /* ---- cart drawer interactions ---- */
+  /* ---- cart drawer ---- */
   const drawer = $('#cartDrawer');
 
   drawer?.addEventListener('click', e => {
-    /* remove line */
     const rm = e.target.closest('[data-remove]');
     if (rm) { removeFromCart(rm.dataset.remove); return; }
 
-    /* qty steppers */
     const stepBtn = e.target.closest('[data-cart-step]');
     if (stepBtn) {
       const id = stepBtn.dataset.id;
@@ -1489,7 +2012,6 @@ function bindEvents() {
       return;
     }
 
-    /* referral */
     if (e.target.closest('#applyRubix')) { applyRubix(); return; }
     if (e.target.closest('#removeRubix')) {
       state.cart.rubix = false;
@@ -1499,7 +2021,6 @@ function bindEvents() {
       return;
     }
 
-    /* copy buttons (confirmation view) */
     const copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) {
       const text = copyBtn.dataset.copy;
@@ -1527,8 +2048,18 @@ function bindEvents() {
     }
   });
 
-  /* ---- checkout submit ---- */
+  /* ---- checkout ---- */
   $('#orderForm')?.addEventListener('submit', placeOrder);
+
+  /* ---- confirmation: Done → WhatsApp ---- */
+  $('#cartConfirm')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-done-whatsapp]');
+    if (!btn) return;
+    const order = state.orders.find(o => o.id === btn.dataset.doneWhatsapp);
+    if (!order) return;
+    window.open(whatsappLink(order), '_blank', 'noopener');
+    setTimeout(closeCart, 350);
+  });
 
   /* ---- admin: orders ---- */
   $('#ordersList')?.addEventListener('click', e => {
@@ -1541,6 +2072,11 @@ function bindEvents() {
 
   /* ---- admin: inventory ---- */
   $('#inventoryList')?.addEventListener('click', e => {
+    const edit = e.target.closest('[data-edit-product]');
+    if (edit) { openProductEditor(edit.dataset.editProduct); return; }
+
+    if (e.target.closest('[data-new-product]')) { openProductEditor(null); return; }
+
     const restockBtn = e.target.closest('[data-restock]');
     if (restockBtn) {
       const id = restockBtn.dataset.restock;
@@ -1586,7 +2122,7 @@ function bindEvents() {
     toast('Restock timeline updated');
   });
 
-  /* ---- reset demo ---- */
+  /* ---- admin: reset ---- */
   $('#resetDemo')?.addEventListener('click', () => {
     if (!confirm('Reset all products, orders and stock back to the demo data?')) return;
     state = seedState();
@@ -1599,9 +2135,46 @@ function bindEvents() {
     toast('Demo data restored');
   });
 
-  /* ---- ESC closes drawer ---- */
+  /* ---- admin: exports ---- */
+  $('#exportOrders')?.addEventListener('click', exportOrdersCSV);
+  $('#exportCustomers')?.addEventListener('click', exportCustomersCSV);
+
+  /* ---- PIN modal ---- */
+  $('#pinSubmit')?.addEventListener('click', submitPin);
+  $('#pinCancel')?.addEventListener('click', closePinModal);
+  $('#pinInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') submitPin(); });
+  $('#pinModal')?.addEventListener('click', e => {
+    if (e.target.closest('[data-pin-close]')) closePinModal();
+  });
+
+  /* ---- product editor ---- */
+  $('#peClose')?.addEventListener('click', closeProductEditor);
+  $('#peCancel')?.addEventListener('click', closeProductEditor);
+  $('#peSave')?.addEventListener('click', saveProduct);
+  $('#peDelete')?.addEventListener('click', () => { if (editingProductId) deleteProduct(editingProductId); });
+  $('#peWholesaleOnly')?.addEventListener('change', syncWholesaleOnly);
+  $('#peColor')?.addEventListener('input', renderImagePreview);
+  $('#peImageFile')?.addEventListener('change', e => handleImageFile(e.target.files?.[0]));
+  $('#peImageUrl')?.addEventListener('input', e => {
+    pendingImage = e.target.value.trim();
+    renderImagePreview();
+  });
+  $('#peImageClear')?.addEventListener('click', () => {
+    pendingImage = '';
+    if ($('#peImageUrl'))  $('#peImageUrl').value = '';
+    if ($('#peImageFile')) $('#peImageFile').value = '';
+    renderImagePreview();
+  });
+  $('#productModal')?.addEventListener('click', e => {
+    if (e.target.closest('[data-pe-close]')) closeProductEditor();
+  });
+
+  /* ---- keyboard ---- */
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeCart();
+    if (e.key !== 'Escape') return;
+    if (!$('#productModal')?.classList.contains('hidden')) { closeProductEditor(); return; }
+    if (!$('#pinModal')?.classList.contains('hidden'))     { closePinModal(); return; }
+    closeCart();
   });
 }
 
