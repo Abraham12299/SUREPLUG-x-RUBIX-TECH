@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SurePlug E-Commerce &amp; Online Shop — Blank Apparel, Wholesale &amp; Retail</title>
+<meta name="description" content="SurePlug — premium 230–320gsm blank apparel in Ghana. Retail & wholesale pricing, live stock, nationwide delivery." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:   '#101010',
+          paper: '#F6F5F2',
+          line:  '#E5E3DD',
+          gold:  '#C89B3C',
+          moss:  '#0F6B4F'
+        },
+        fontFamily: { sans: ['Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+      }
+    }
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif; }
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=number] { -moz-appearance: textfield; }
+
+  .kicker { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .22em; color: #8A8A82; }
+
+  .pill { display:inline-flex; align-items:center; gap:.25rem; border-radius:999px; padding:.18rem .55rem;
+          font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.07em;
+          background:#F1F0EC; color:#5B5B55; white-space:nowrap; }
+  .pill-wholesale { background:#E7F3EC; color:#0F6B4F; }
+  .pill-amber     { background:#FEF3C7; color:#92400E; }
+  .pill-red       { background:#FEE2E2; color:#991B1B; }
+  .pill-dark      { background:#101010; color:#FFFFFF; }
+
+  .btn-primary { display:inline-flex; align-items:center; justify-content:center; border-radius:999px;
+                 background:#101010; color:#fff; padding:.95rem 1.7rem; font-size:11px; font-weight:900;
+                 text-transform:uppercase; letter-spacing:.16em; transition:background .15s ease; }
+  .btn-primary:hover { background:#2A2A2A; }
+  .btn-ghost { display:inline-flex; align-items:center; justify-content:center; border-radius:999px;
+               border:1px solid #E5E3DD; color:#101010; padding:.95rem 1.7rem; font-size:11px; font-weight:900;
+               text-transform:uppercase; letter-spacing:.16em; background:#fff; transition:border-color .15s ease, background .15s ease; }
+  .btn-ghost:hover { border-color:#101010; background:#FAF9F6; }
+
+  .teebg { background: radial-gradient(120% 120% at 50% 0%, #FFFFFF 0%, #F1EFE9 100%); }
+
+  .pay-option { display:flex; gap:.7rem; align-items:flex-start; border:1px solid #E5E3DD; border-radius:16px;
+                padding:.8rem .9rem; cursor:pointer; transition:border-color .15s, background .15s; }
+  .pay-option:hover { border-color:#C9C7BF; }
+  .pay-option:has(input:checked) { border-color:#101010; background:#FAF9F6; box-shadow: 0 0 0 1px #101010 inset; }
+  .pay-option input { margin-top:.2rem; accent-color:#101010; }
+
+  .no-scrollbar::-webkit-scrollbar { display:none; }
+  .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+</style>
+</head>
+
+<body class="bg-white text-ink antialiased">
+
+<!-- ============================ PROMO BAR ============================ -->
+<div class="bg-ink text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold">
+    <span>Use referral code</span>
+    <span class="text-gold font-black">RUBIX</span>
+    <span>for GH₵3 off per shirt</span>
+    <button id="copyRubix" class="ml-1 underline underline-offset-4 decoration-white/40 hover:text-gold transition">Copy code</button>
+  </div>
+</div>
+
+<!-- ============================ HEADER ============================ -->
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-line">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+    <a href="#top" class="flex items-center gap-2 shrink-0">
+      <span class="w-9 h-9 rounded-xl bg-ink grid place-items-center">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v5"/>
+        </svg>
+      </span>
+      <span class="text-lg font-black tracking-tight">Sure<span class="text-gold">Plug</span></span>
+    </a>
+
+    <nav id="storeNav" class="hidden md:flex items-center gap-7 text-[13px] font-bold">
+      <a href="#shop" class="hover:text-gold transition">Shop</a>
+      <a href="#wholesale" class="hover:text-gold transition">Wholesale</a>
+      <a href="#how" class="hover:text-gold transition">How it works</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button id="adminToggle"
+              class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-ink transition">
+        Admin
+      </button>
+      <button id="cartBtn" class="relative rounded-full bg-ink text-white px-4 py-2 flex items-center gap-2 hover:bg-neutral-800 transition">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="hidden sm:inline text-[11px] font-black uppercase tracking-widest">Cart</span>
+        <span id="cartCount" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-ink text-[10px] font-black grid place-items-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ STORE VIEW ============================ -->
+<main id="storeView" class="min-h-screen">
+
+  <!-- HERO -->
+  <section id="top" class="border-b border-line bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="pill pill-dark">Wholesale &amp; Retail · Ghana</span>
+        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] tracking-tight">
+          Blank apparel,<br class="hidden sm:block"> priced for <span class="text-gold">plug</span>.
+        </h1>
+        <p class="mt-5 text-neutral-600 max-w-md leading-relaxed">
+          Premium 230–320gsm blanks for printers, brands and resellers. Buy 1 or buy 120 —
+          the price drops automatically at 12 pieces. Delivered anywhere in Ghana.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#shop" class="btn-primary">Shop the catalog</a>
+          <a href="#wholesale" class="btn-ghost">Wholesale pricing</a>
+        </div>
+
+        <dl class="mt-10 grid grid-cols-3 gap-4 max-w-sm">
+          <div>
+            <dt class="text-2xl font-black">8</dt>
+            <dd class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">Blank styles</dd>
+          </div>
+          <div>
+            <dt class="text-2xl font-black">12+</dt>
+            <dd class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">Wholesale tier</dd>
+          </div>
+          <div>
+            <dt class="text-2xl font-black">GH₵</dt>
+            <dd class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">Local pricing</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="relative">
+        <div id="heroTee" class="aspect-[5/4] rounded-[2rem] border border-line teebg p-8 sm:p-12"></div>
+        <div class="absolute -bottom-5 left-3 sm:left-6 rounded-2xl bg-ink text-white px-4 py-3 shadow-xl">
+          <p class="text-[9px] uppercase tracking-widest text-white/50 font-bold">Auto tier switch</p>
+          <p class="text-sm font-bold">12+ pcs → wholesale rate</p>
+        </div>
+        <div class="absolute -top-5 right-3 sm:right-6 rounded-2xl bg-white border border-line px-4 py-3 shadow-xl">
+          <p class="text-[9px] uppercase tracking-widest text-neutral-400 font-bold">Live inventory</p>
+          <p class="text-sm font-bold">145 pcs left · restock in 5 days</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="kicker">The catalog</p>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight">8 blank styles · live stock</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+        <span class="pill pill-wholesale">Wholesale at 12+</span>
+        <span class="pill pill-amber">Low stock alerts</span>
+        <span class="pill">Auto restock timeline</span>
+      </div>
+    </div>
+
+    <div id="productGrid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+  </section>
+
+  <!-- WHOLESALE / FEATURES -->
+  <section id="wholesale" class="border-y border-line bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="rounded-2xl bg-white border border-line p-6">
+          <span class="pill pill-dark">Tier pricing</span>
+          <h3 class="mt-4 text-lg font-black">Retail or wholesale, automatically</h3>
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed">
+            Add 1–11 pieces of an item and you pay the retail rate. Hit 12 pieces and the
+            wholesale rate applies instantly — no negotiating, no account needed.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-line p-6">
+          <span class="pill pill-wholesale">RUBIX</span>
+          <h3 class="mt-4 text-lg font-black">GH₵3 off every shirt</h3>
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed">
+            Use referral code <b>RUBIX</b> at checkout for GH₵3 off per shirt across your entire cart.
+            10 shirts = GH₵30 off. 20 shirts = GH₵60 off.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-line p-6">
+          <span class="pill pill-amber">Transparency</span>
+          <h3 class="mt-4 text-lg font-black">Real stock, real restock dates</h3>
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed">
+            Every product shows exactly how many pieces remain and when the next shipment lands.
+            Sold out? We flag it before you waste a click.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <p class="kicker">How it works</p>
+    <h2 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight">Order in four steps</h2>
+
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-2xl border border-line p-5">
+        <p class="text-3xl font-black text-line">01</p>
+        <p class="mt-2 font-extrabold">Pick your blanks</p>
+        <p class="mt-1 text-sm text-neutral-600">Choose styles and quantities. Watch the tier switch at 12 pcs.</p>
+      </div>
+      <div class="rounded-2xl border border-line p-5">
+        <p class="text-3xl font-black text-line">02</p>
+        <p class="mt-2 font-extrabold">Apply RUBIX</p>
+        <p class="mt-1 text-sm text-neutral-600">Drop the code in the cart for GH₵3 off every shirt.</p>
+      </div>
+      <div class="rounded-2xl border border-line p-5">
+        <p class="text-3xl font-black text-line">03</p>
+        <p class="mt-2 font-extrabold">Pay MoMo or on delivery</p>
+        <p class="mt-1 text-sm text-neutral-600">You get a payment reference for Mobile Money, or pay cash at the door.</p>
+      </div>
+      <div class="rounded-2xl border border-line p-5">
+        <p class="text-3xl font-black text-line">04</p>
+        <p class="mt-2 font-extrabold">We confirm &amp; ship</p>
+        <p class="mt-1 text-sm text-neutral-600">Our team confirms your order on WhatsApp, then it's on the way.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ ADMIN VIEW ============================ -->
+<main id="adminView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <p class="kicker">SurePlug control room</p>
+      <h1 class="mt-1 text-2xl sm:text-3xl font-black tracking-tight">Admin Dashboard</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="resetDemo" class="rounded-full border border-line px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">
+        Reset demo data
+      </button>
+      <button id="backToStore" class="rounded-full bg-ink text-white px-4 py-2 text-[11px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">
+        Back to store
+      </button>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div id="kpis" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+  <!-- ORDERS -->
+  <section class="mt-10">
+    <div class="flex items-end justify-between gap-3">
+      <div>
+        <p class="kicker">Order confirmation &amp; stock automation</p>
+        <h2 class="mt-1 text-xl font-black tracking-tight">Incoming orders</h2>
+      </div>
+      <p id="ordersCount" class="text-[11px] font-bold uppercase tracking-widest text-neutral-500"></p>
+    </div>
+    <div id="ordersList" class="mt-4 space-y-3"></div>
+  </section>
+
+  <!-- INVENTORY -->
+  <section class="mt-10">
+    <div>
+      <p class="kicker">Inventory &amp; restock manager</p>
+      <h2 class="mt-1 text-xl font-black tracking-tight">Live stock control</h2>
+      <p class="mt-1 text-sm text-neutral-500">Adjust stock, log a restock batch, and edit the public restock timeline in real time.</p>
+    </div>
+    <div id="inventoryList" class="mt-4 space-y-3"></div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="border-t border-line bg-paper">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-3 gap-8">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-ink grid place-items-center">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v5"/>
+          </svg>
+        </span>
+        <span class="font-black">Sure<span class="text-gold">Plug</span></span>
+      </div>
+      <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+        Blank apparel for printers, brands and resellers. Wholesale &amp; retail, delivered across Ghana.
+      </p>
+    </div>
+    <div>
+      <p class="kicker">Shop</p>
+      <ul class="mt-3 space-y-2 text-sm font-semibold text-neutral-600">
+        <li><a href="#shop" class="hover:text-ink">All blanks</a></li>
+        <li><a href="#wholesale" class="hover:text-ink">Wholesale pricing</a></li>
+        <li><a href="#how" class="hover:text-ink">How it works</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="kicker">Payments &amp; contact</p>
+      <ul class="mt-3 space-y-2 text-sm font-semibold text-neutral-600">
+        <li>Mobile Money · Paystack</li>
+        <li>Pay on delivery (cash)</li>
+        <li>WhatsApp orders supported</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-500">
+      <p>© <span id="year"></span> SurePlug E-Commerce &amp; Online Shop. All rights reserved.</p>
+      <p>Prices in Ghana Cedis (GH₵).</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ CART DRAWER ============================ -->
+<div id="drawerOverlay" class="fixed inset-0 z-40 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+<aside id="cartDrawer"
+       class="fixed top-0 right-0 z-50 h-full w-full max-w-[430px] bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col">
+
+  <div class="flex items-center justify-between px-5 py-4 border-b border-line shrink-0">
+    <div>
+      <p class="kicker">Your order</p>
+      <h2 class="text-lg font-black leading-tight">Shopping cart</h2>
+    </div>
+    <button id="closeCartBtn" type="button" class="w-9 h-9 grid place-items-center rounded-full hover:bg-paper text-lg leading-none">✕</button>
+  </div>
+
+  <!-- CART / CHECKOUT -->
+  <div id="cartMain" class="flex-1 flex flex-col min-h-0">
+    <form id="orderForm" class="flex-1 flex flex-col min-h-0">
+
+      <div class="flex-1 overflow-y-auto no-scrollbar px-5 py-4 space-y-5">
+        <div id="cartItems"></div>
+        <div id="referralBox"></div>
+
+        <div class="space-y-3 pb-2">
+          <p class="kicker">Delivery details</p>
+
+          <input id="custName" type="text" autocomplete="name" placeholder="Full name"
+                 class="w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition" />
+
+          <input id="custPhone" type="tel" autocomplete="tel" placeholder="Phone / WhatsApp (e.g. 024 123 4567)"
+                 class="w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition" />
+
+          <input id="custLocation" type="text" autocomplete="address-level2" placeholder="Delivery location (e.g. East Legon, Accra)"
+                 class="w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink transition" />
+
+          <p class="kicker pt-2">Payment method</p>
+
+          <label class="pay-option">
+            <input type="radio" name="payment" value="momo" checked />
+            <span class="block">
+              <span class="block text-sm font-extrabold">Mobile Money / Paystack</span>
+              <span class="block text-[11px] text-neutral-500 leading-snug">Pay now via MoMo. You'll receive a reference code to pay with.</span>
+            </span>
+          </label>
+
+          <label class="pay-option">
+            <input type="radio" name="payment" value="cod" />
+            <span class="block">
+              <span class="block text-sm font-extrabold">Pay on Delivery</span>
+              <span class="block text-[11px] text-neutral-500 leading-snug">Pay cash when your order is delivered and confirmed.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div id="cartFooter" class="border-t border-line px-5 py-4 bg-white shrink-0"></div>
+    </form>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <div id="cartConfirm" class="hidden flex-1 overflow-y-auto no-scrollbar px-5 py-6"></div>
+</aside>
+
+<!-- ============================ TOAST ============================ -->
+<div id="toast"
+     class="fixed z-[60] bottom-5 left-1/2 -translate-x-1/2 opacity-0 translate-y-3 pointer-events-none px-4 py-3 rounded-full text-sm font-semibold shadow-2xl transition-all duration-300 bg-ink text-white">
+</div>
+
+<script>
+/* ==================================================================
+   SurePlug E-Commerce & Online Shop
+   Single-file app · HTML + Tailwind CSS + Vanilla JS
+   State persists in localStorage ("sureplug.state.v1")
+   ================================================================== */
+
+/* ---------- CONFIG (edit these) ---------- */
+const STORAGE_KEY   = 'sureplug.state.v1';
+const TIER_MIN      = 12;                     // wholesale threshold
+const RUBIX_DISCOUNT = 3;                     // GH₵ off per shirt with RUBIX
+const MOMO_NUMBER   = '024 123 4567';         // <-- your MoMo number
+const MOMO_NAME     = 'SurePlug Ghana';       // <-- your MoMo account name
+const WHATSAPP_NUM  = '233241234567';         // <-- your WhatsApp number (no +)
+
+/* ---------- PRODUCT SEED ----------
+   To use real photos later, add:  image: 'https://your-cdn.com/tee.jpg'
+   to any product below. Placeholder tee art is used when image is empty.
+------------------------------------- */
+const PRODUCT_SEED = [
+  { id:'p1', name:'230gsm Plain Shirt', tag:'Lightweight everyday blank',
+    retail:60,  wholesale:55,  wholesaleOnly:false, initial:200, stock:145,
+    restock:'Next shipment in 5 days', color:'#1C1C1C',
+    swatches:['#1C1C1C','#F2F0EA','#B9C4CC','#7B3F2E'], image:'' },
+
+  { id:'p2', name:'240gsm Sleeveless', tag:'Muscle-fit tank blank',
+    retail:55,  wholesale:50,  wholesaleOnly:false, initial:150, stock:84,
+    restock:'Next shipment in 4 days', color:'#2F4B6E',
+    swatches:['#2F4B6E','#1C1C1C','#F2F0EA','#A33B3B'], image:'' },
+
+  { id:'p3', name:'260gsm Plain Shirt', tag:'Mid-weight premium blank',
+    retail:70,  wholesale:65,  wholesaleOnly:false, initial:180, stock:12,
+    restock:'Low stock — restocking Friday', color:'#8A8F7B',
+    swatches:['#8A8F7B','#1C1C1C','#F2F0EA','#5B6B7C'], image:'' },
+
+  { id:'p4', name:'260gsm Long Sleeves', tag:'Long sleeve heavyweight blank',
+    retail:null, wholesale:90, wholesaleOnly:true, initial:120, stock:60,
+    restock:'Next shipment in 7 days', color:'#3F3F3F',
+    swatches:['#3F3F3F','#F2F0EA','#6B4B3E'], image:'' },
+
+  { id:'p5', name:'300gsm Plain T-Shirt', tag:'Heavyweight streetwear blank',
+    retail:90,  wholesale:85,  wholesaleOnly:false, initial:100, stock:22,
+    restock:'Next shipment in 9 days', color:'#A8552F',
+    swatches:['#A8552F','#1C1C1C','#F2F0EA','#4B6B52'], image:'' },
+
+  { id:'p6', name:'320gsm Plain Shirt', tag:'Ultra-heavy premium blank',
+    retail:110, wholesale:95,  wholesaleOnly:false, initial:90,  stock:45,
+    restock:'Next shipment in 6 days', color:'#5C6B8A',
+    swatches:['#5C6B8A','#1C1C1C','#F2F0EA'], image:'' },
+
+  { id:'p7', name:'Raglan Sleeve', tag:'Contrast raglan blank',
+    retail:null, wholesale:90, wholesaleOnly:true, initial:160, stock:0,
+    restock:'Restocking soon — new batch in transit', color:'#C9C2B6',
+    swatches:['#C9C2B6','#1C1C1C','#7B3F2E'], image:'' },
+
+  { id:'p8', name:'Ladies Crop Top & Basic Top', tag:'Ladies fit basics',
+    retail:null, wholesale:50, wholesaleOnly:true, initial:140, stock:98,
+    restock:'Next shipment in 5 days', color:'#B76E79',
+    swatches:['#B76E79','#1C1C1C','#F2F0EA'], image:'' }
+];
+
+/* ---------- HELPERS ---------- */
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const money = n => 'GH₵' + (Number.isInteger(n) ? n.toLocaleString('en-US') : Number(n).toFixed(2));
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => (
+  { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
+));
+
+function teeSVG(color, cls = 'w-full h-full') {
+  return `
+    <svg viewBox="0 0 200 200" class="${cls}" aria-hidden="true">
+      <path d="M74 30 L54 40 L36 78 L62 90 L62 168 Q100 178 138 168 L138 90 L164 78 L146 40 L126 30 Q100 46 74 30 Z"
+            fill="${color}" stroke="rgba(0,0,0,.14)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M74 30 Q100 46 126 30" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/>
+    </svg>`;
+}
+
+function newOrderId() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return 'SP-' + s;
+}
+
+/* ---------- ORDER MATH (shared by storefront + admin) ---------- */
+function computeLines(products, rawItems) {
+  return rawItems.map(({ productId, qty }) => {
+    const p = products.find(x => x.id === productId);
+    if (!p) return null;
+    const wholesale = qty >= TIER_MIN && p.wholesale != null;
+    const unit = wholesale ? p.wholesale : (p.retail != null ? p.retail : p.wholesale);
+    return {
+      productId: p.id,
+      name: p.name,
+      qty,
+      unit,
+      tier: wholesale ? 'Wholesale' : 'Retail',
+      lineTotal: unit * qty
+    };
+  }).filter(Boolean);
+}
+
+function buildOrder(products, data) {
+  const lines      = computeLines(products, data.items);
+  const subtotal   = lines.reduce((s, l) => s + l.lineTotal, 0);
+  const shirtCount = lines.reduce((s, l) => s + l.qty, 0);
+  const discount   = data.rubix ? shirtCount * RUBIX_DISCOUNT : 0;
+
+  return {
+    id: data.id,
+    customer: data.customer,
+    items: lines,
+    shirtCount,
+    subtotal,
+    discount,
+    total: Math.max(0, subtotal - discount),
+    rubix: !!data.rubix,
+    payment: data.payment,
+    status: data.status || 'pending',
+    createdAt: data.createdAt || Date.now(),
+    soldAt: data.soldAt || null
+  };
+}
+
+/* ---------- STATE ---------- */
+function seedState() {
+  const now = Date.now();
+  const products = PRODUCT_SEED.map(p => ({ ...p }));
+
+  const orders = [
+    buildOrder(products, {
+      id: 'SP-7K2M4Q',
+      customer: { name: 'Ama Mensah', phone: '0244 000 111', location: 'East Legon, Accra' },
+      items: [{ productId: 'p1', qty: 12 }, { productId: 'p2', qty: 6 }],
+      rubix: true, payment: 'momo', status: 'pending',
+      createdAt: now - 1000 * 60 * 42
+    }),
+    buildOrder(products, {
+      id: 'SP-3F8T1B',
+      customer: { name: 'Kwame Boateng', phone: '0209 999 888', location: 'Asokwa, Kumasi' },
+      items: [{ productId: 'p5', qty: 3 }, { productId: 'p6', qty: 1 }],
+      rubix: false, payment: 'cod', status: 'pending',
+      createdAt: now - 1000 * 60 * 60 * 5
+    }),
+    buildOrder(products, {
+      id: 'SP-9WQ5ZC',
+      customer: { name: 'Akosua Darko', phone: '0551 234 567', location: 'Market Circle, Takoradi' },
+      items: [{ productId: 'p8', qty: 12 }],
+      rubix: true, payment: 'momo', status: 'pending',
+      createdAt: now - 1000 * 60 * 60 * 26
+    })
+  ];
+
+  return {
+    products,
+    orders,
+    cart: { items: [], rubix: false }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s || !Array.isArray(s.products) || !s.products.length) return null;
+    if (!s.cart) s.cart = { items: [], rubix: false };
+    if (!Array.isArray(s.orders)) s.orders = [];
+    return s;
+  } catch { return null; }
+}
+
+let state = loadState();
+if (!state) {
+  state = seedState();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
+
+const getProduct = id => state.products.find(p => p.id === id);
+
+/* ---------- CART MATH ---------- */
+function cartLines() {
+  return state.cart.items.map(it => {
+    const p = getProduct(it.productId);
+    if (!p) return null;
+    const qty = it.qty;
+    const wholesale = qty >= TIER_MIN && p.wholesale != null;
+    const unit = wholesale ? p.wholesale : (p.retail != null ? p.retail : p.wholesale);
+    return { product: p, qty, unit, wholesale, lineTotal: unit * qty };
+  }).filter(Boolean);
+}
+
+function cartTotals() {
+  const lines    = cartLines();
+  const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
+  const shirts   = lines.reduce((s, l) => s + l.qty, 0);
+  const discount = state.cart.rubix ? shirts * RUBIX_DISCOUNT : 0;
+  return { lines, subtotal, shirts, discount, total: Math.max(0, subtotal - discount) };
+}
+
+/* ---------- TOAST ---------- */
+let toastTimer;
+function toast(msg, type = 'success') {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className =
+    'fixed z-[60] bottom-5 left-1/2 -translate-x-1/2 px-4 py-3 rounded-full text-sm font-semibold shadow-2xl ' +
+    'transition-all duration-300 ' +
+    (type === 'error' ? 'bg-red-600 text-white' : 'bg-ink text-white');
+  el.classList.remove('opacity-0', 'translate-y-3');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.add('opacity-0', 'translate-y-3');
+  }, 2800);
+}
+
+/* ==================================================================
+   STOREFRONT RENDERING
+   ================================================================== */
+let cardQty = {};   // per-card quantity selections (in-memory)
+
+function renderHero() {
+  const el = $('#heroTee');
+  if (el) el.innerHTML = teeSVG('#1C1C1C');
+}
+
+function productCard(p) {
+  const min      = p.wholesaleOnly ? TIER_MIN : 1;
+  const qty      = cardQty[p.id] ?? min;
+  const out      = p.stock <= 0;
+  const pct      = p.initial > 0 ? Math.max(0, Math.min(100, (p.stock / p.initial) * 100)) : 0;
+  const lowStock = !out && (p.stock <= 20 || pct <= 15);
+
+  const barColor  = out ? 'bg-red-500' : lowStock ? 'bg-amber-500' : 'bg-emerald-600';
+  const stockText = out ? 'Sold out — restocking soon' : `${p.stock} of ${p.initial} shirts left`;
+  const stockCls  = out ? 'text-red-600' : lowStock ? 'text-amber-600' : 'text-emerald-700';
+
+  const badge = p.wholesaleOnly
+    ? `<span class="pill pill-dark">Wholesale only</span>`
+    : lowStock
+      ? `<span class="pill pill-amber">Low stock</span>`
+      : `<span class="pill pill-wholesale">In stock</span>`;
+
+  const media = p.image
+    ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-contain">`
+    : teeSVG(p.color);
+
+  const priceBlock = p.retail != null
+    ? `<div>
+         <div class="text-2xl font-black leading-none">${money(p.retail)}</div>
+         <div class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold mt-1">Retail / piece</div>
+       </div>
+       <div class="text-right">
+         <div class="text-sm font-extrabold">${money(p.wholesale)}</div>
+         <div class="text-[9px] uppercase tracking-widest text-neutral-500 font-bold">at 12+ pcs</div>
+       </div>`
+    : `<div>
+         <div class="text-2xl font-black leading-none">${money(p.wholesale)}</div>
+         <div class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold mt-1">Wholesale / piece</div>
+       </div>
+       <div class="text-right">
+         <div class="text-sm font-extrabold">Min 12</div>
+         <div class="text-[9px] uppercase tracking-widest text-neutral-500 font-bold">pieces</div>
+       </div>`;
+
+  return `
+  <article class="group flex flex-col rounded-2xl border border-line bg-white overflow-hidden transition
+                  hover:shadow-[0_20px_45px_-28px_rgba(0,0,0,.45)] hover:-translate-y-0.5 duration-200">
+
+    <div class="relative teebg aspect-[4/3] p-7">
+      <div class="w-full h-full">${media}</div>
+
+      <div class="absolute top-3 left-3">${badge}</div>
+
+      <div class="absolute bottom-3 left-3 flex items-center gap-1.5">
+        ${(p.swatches || []).map(c => `
+          <span class="w-3.5 h-3.5 rounded-full border border-black/10"
+                style="background:${c}" title="Colour swatch"></span>`).join('')}
+      </div>
+    </div>
+
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-extrabold leading-tight">${esc(p.name)}</h3>
+      <p class="mt-1 text-[10px] uppercase tracking-widest text-neutral-400 font-bold">${esc(p.tag)}</p>
+
+      <div class="mt-3 flex items-end justify-between gap-2">${priceBlock}</div>
+
+      <div class="mt-4">
+        <div class="flex items-center justify-between text-[11px] font-bold">
+          <span class="${stockCls}">${stockText}</span>
+          <span class="text-neutral-400">${Math.round(pct)}%</span>
+        </div>
+        <div class="mt-1.5 h-1.5 rounded-full bg-line overflow-hidden">
+          <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width:${pct}%"></div>
+        </div>
+        <p class="mt-2 flex items-center gap-1.5 text-[11px] text-neutral-500">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+          ${esc(p.restock)}
+        </p>
+      </div>
+
+      <div class="mt-4 flex items-stretch gap-2">
+        <div class="flex items-center rounded-full border border-line overflow-hidden shrink-0">
+          <button type="button" data-step="-1" data-id="${p.id}"
+                  class="w-8 h-9 grid place-items-center text-sm hover:bg-paper transition">−</button>
+          <input data-qty data-id="${p.id}" type="number" value="${qty}" min="${min}" max="${Math.max(p.stock, min)}"
+                 class="w-10 h-9 text-center text-sm font-bold outline-none" aria-label="Quantity for ${esc(p.name)}">
+          <button type="button" data-step="1" data-id="${p.id}"
+                  class="w-8 h-9 grid place-items-center text-sm hover:bg-paper transition">+</button>
+        </div>
+
+        <button type="button" data-add="${p.id}" ${out ? 'disabled' : ''}
+                class="flex-1 rounded-full bg-ink text-white text-[10px] font-black uppercase tracking-[0.14em]
+                       hover:bg-neutral-800 transition disabled:opacity-35 disabled:cursor-not-allowed">
+          ${out ? 'Restocking soon' : 'Add to cart'}
+        </button>
+      </div>
+
+      ${p.wholesaleOnly ? `<p class="mt-2 text-[10px] font-bold uppercase tracking-widest text-neutral-400">Minimum order: 12 pieces</p>` : ''}
+    </div>
+  </article>`;
+}
+
+function renderProducts() {
+  const grid = $('#productGrid');
+  if (!grid) return;
+  grid.innerHTML = state.products.map(productCard).join('');
+}
+
+/* ---------- CART DRAWER RENDERING ---------- */
+function renderCart() {
+  const { lines, shirts, subtotal, discount, total } = cartTotals();
+
+  /* items */
+  const itemsEl = $('#cartItems');
+  if (itemsEl) {
+    if (!lines.length) {
+      itemsEl.innerHTML = `
+        <div class="py-10 text-center">
+          <div class="mx-auto w-12 h-12 rounded-full bg-paper grid place-items-center text-neutral-400">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </div>
+          <p class="mt-3 font-extrabold">Your cart is empty</p>
+          <p class="mt-1 text-sm text-neutral-500">Add a few blanks to get started.</p>
+          <button type="button" onclick="closeCart()" class="mt-4 rounded-full bg-ink text-white px-5 py-2.5 text-[11px] font-black uppercase tracking-widest">
+            Browse the catalog
+          </button>
+        </div>`;
+    } else {
+      itemsEl.innerHTML = lines.map(cartLineHTML).join('');
+    }
+  }
+
+  renderReferral();
+  renderCartFooter();
+}
+
+function cartLineHTML(l) {
+  const p   = l.product;
+  const min = p.wholesaleOnly ? TIER_MIN : 1;
+  const toWholesale = (!l.wholesale && p.wholesale != null) ? (TIER_MIN - l.qty) : 0;
+
+  return `
+  <div class="flex gap-3 py-4 border-b border-line last:border-0">
+    <div class="w-16 h-16 shrink-0 rounded-xl bg-paper p-1.5">${teeSVG(p.color)}</div>
+
+    <div class="flex-1 min-w-0">
+      <div class="flex items-start justify-between gap-2">
+        <p class="font-extrabold text-sm leading-tight">${esc(p.name)}</p>
+        <button type="button" data-remove="${p.id}"
+                class="text-neutral-400 hover:text-red-600 text-xs leading-none px-1"
+                aria-label="Remove ${esc(p.name)}">✕</button>
+      </div>
+
+      <div class="mt-1 flex flex-wrap items-center gap-1.5">
+        <span class="text-[11px] font-semibold text-neutral-500">${money(l.unit)} / pc</span>
+        ${l.wholesale ? `<span class="pill pill-wholesale">Wholesale rate applied</span>` : ''}
+        ${p.wholesaleOnly ? `<span class="pill">MOQ 12</span>` : ''}
+      </div>
+
+      ${toWholesale > 0
+        ? `<p class="mt-1 text-[11px] font-bold text-amber-700">Add ${toWholesale} more → ${money(p.wholesale)} ea</p>`
+        : ''}
+
+      <div class="mt-2 flex items-center justify-between">
+        <div class="flex items-center rounded-full border border-line overflow-hidden">
+          <button type="button" data-cart-step="-1" data-id="${p.id}"
+                  class="w-7 h-7 grid place-items-center text-sm hover:bg-paper">−</button>
+          <input type="number" data-cart-qty data-id="${p.id}" value="${l.qty}" min="${min}" max="${p.stock}"
+                 class="w-9 h-7 text-center text-xs font-bold outline-none"
+                 aria-label="Quantity for ${esc(p.name)}">
+          <button type="button" data-cart-step="1" data-id="${p.id}"
+                  class="w-7 h-7 grid place-items-center text-sm hover:bg-paper">+</button>
+        </div>
+        <span class="font-black text-sm">${money(l.lineTotal)}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderReferral() {
+  const el = $('#referralBox');
+  if (!el) return;
+  const applied = state.cart.rubix;
+  const { shirts, discount } = cartTotals();
+
+  el.innerHTML = `
+    <div class="rounded-2xl border border-dashed border-line bg-paper/60 p-4">
+      <div class="flex items-center justify-between gap-2">
+        <p class="text-[10px] font-black uppercase tracking-[0.18em]">Referral code</p>
+        <span class="text-[10px] font-black text-gold uppercase tracking-wider">RUBIX = GH₵3 off / shirt</span>
+      </div>
+
+      ${applied
+        ? `<div class="mt-3 flex items-center justify-between gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2">
+             <div class="text-[11px] leading-snug">
+               <b class="text-emerald-800">RUBIX applied</b>
+               <span class="text-emerald-700">· ${shirts} shirt${shirts === 1 ? '' : 's'} × GH₵3 = ${money(discount)} off</span>
+             </div>
+             <button type="button" id="removeRubix" class="text-[10px] font-black uppercase tracking-wider underline text-emerald-800 shrink-0">Remove</button>
+           </div>`
+        : `<div class="mt-3 flex gap-2">
+             <input id="rubixInput" type="text" placeholder="Enter code (try RUBIX)"
+                    class="flex-1 rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-ink transition">
+             <button type="button" id="applyRubix"
+                     class="rounded-full bg-ink text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">
+               Apply
+             </button>
+           </div>`}
+    </div>`;
+}
+
+function renderCartFooter() {
+  const el = $('#cartFooter');
+  if (!el) return;
+  const { shirts, subtotal, discount, total } = cartTotals();
+
+  el.innerHTML = `
+    <div class="space-y-1.5 text-sm">
+      <div class="flex justify-between">
+        <span class="text-neutral-500">Subtotal · ${shirts} shirt${shirts === 1 ? '' : 's'}</span>
+        <span class="font-bold">${money(subtotal)}</span>
+      </div>
+      ${discount > 0
+        ? `<div class="flex justify-between text-emerald-700">
+             <span>RUBIX discount</span><span class="font-bold">−${money(discount)}</span>
+           </div>`
+        : ''}
+      <div class="flex justify-between pt-2 border-t border-line text-base font-black">
+        <span>Total</span><span>${money(total)}</span>
+      </div>
+    </div>
+
+    <button type="submit" ${shirts ? '' : 'disabled'}
+            class="mt-3 w-full rounded-full bg-ink text-white py-3.5 text-[11px] font-black uppercase tracking-[0.16em]
+                   hover:bg-neutral-800 transition disabled:opacity-35 disabled:cursor-not-allowed">
+      Place order · ${money(total)}
+    </button>
+    <p class="mt-2 text-center text-[10px] text-neutral-400">
+      No online payment taken. Pay via MoMo or on delivery.
+    </p>`;
+}
+
+function updateCartBadge() {
+  const el = $('#cartCount');
+  if (!el) return;
+  const { shirts } = cartTotals();
+  el.textContent = shirts;
+  el.classList.toggle('hidden', shirts === 0);
+}
+
+/* ==================================================================
+   CART ACTIONS
+   ================================================================== */
+function addToCart(productId, qty) {
+  const p = getProduct(productId);
+  if (!p) return;
+
+  if (p.stock <= 0) { toast('This item is restocking soon', 'error'); return; }
+
+  const min = p.wholesaleOnly ? TIER_MIN : 1;
+
+  if (p.wholesaleOnly && p.stock < TIER_MIN) {
+    toast('Not enough stock to meet the 12 pc minimum', 'error');
+    return;
+  }
+
+  let q = Math.max(min, Math.floor(Number(qty)) || min);
+
+  const existing = state.cart.items.find(i => i.productId === productId);
+  const current  = existing ? existing.qty : 0;
+  const next     = Math.min(p.stock, current + q);
+
+  if (next === current) { toast(`Only ${p.stock} pcs of ${p.name} left`, 'error'); return; }
+
+  if (existing) existing.qty = next;
+  else state.cart.items.push({ productId, qty: next });
+
+  save();
+  updateCartBadge();
+  renderCart();
+
+  toast(`${p.name} added · ${next} pcs in cart`);
+}
+
+function setCartQty(productId, qty) {
+  const p = getProduct(productId);
+  const item = state.cart.items.find(i => i.productId === productId);
+  if (!p || !item) return;
+
+  const min = p.wholesaleOnly ? TIER_MIN : 1;
+  const q = Math.max(min, Math.min(p.stock, Math.floor(Number(qty)) || min));
+
+  item.qty = q;
+  save();
+  renderCart();
+  updateCartBadge();
+}
+
+function removeFromCart(productId) {
+  state.cart.items = state.cart.items.filter(i => i.productId !== productId);
+  save();
+  renderCart();
+  updateCartBadge();
+}
+
+function applyRubix() {
+  const input = $('#rubixInput');
+  const val = (input?.value || '').trim().toUpperCase();
+
+  if (val === 'RUBIX') {
+    state.cart.rubix = true;
+    save();
+    renderCart();
+    toast('RUBIX applied — GH₵3 off per shirt');
+  } else {
+    toast('Invalid code. Try RUBIX', 'error');
+  }
+}
+
+/* ==================================================================
+   CHECKOUT
+   ================================================================== */
+function buildWhatsAppMessage(o) {
+  const lines = o.items
+    .map(l => `• ${l.name} × ${l.qty} @ ${money(l.unit)} = ${money(l.lineTotal)} (${l.tier})`)
+    .join('\n');
+
+  return [
+    'Hello SurePlug! I just placed an order.',
+    '',
+    `Ref: ${o.id}`,
+    `Name: ${o.customer.name}`,
+    `Phone: ${o.customer.phone}`,
+    `Location: ${o.customer.location}`,
+    `Payment: ${o.payment === 'momo' ? 'Mobile Money' : 'Pay on delivery'}`,
+    '',
+    lines,
+    '',
+    `Subtotal: ${money(o.subtotal)}`,
+    o.discount ? `RUBIX discount: −${money(o.discount)}` : null,
+    `Total: ${money(o.total)}`,
+    '',
+    'Please confirm my order. Thank you!'
+  ].filter(Boolean).join('\n');
+}
+
+function whatsappLink(o) {
+  return `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(buildWhatsAppMessage(o))}`;
+}
+
+function paymentBlock(order) {
+  if (order.payment === 'momo') {
+    return `
+      <div class="rounded-2xl bg-ink text-white p-4">
+        <p class="text-[9px] uppercase tracking-[0.2em] text-white/50 font-black">Mobile Money payment</p>
+        <p class="mt-2 text-sm leading-relaxed">
+          Send <b>${money(order.total)}</b> to <b>${MOMO_NUMBER}</b> (${MOMO_NAME}).
+        </p>
+        <p class="mt-3 text-[10px] uppercase tracking-[0.18em] text-white/50 font-black">Payment reference</p>
+        <div class="mt-1 flex items-center gap-2">
+          <span class="text-lg font-black tracking-[0.15em]">${order.id}</span>
+          <button type="button" data-copy="${order.id}"
+                  class="text-[10px] font-bold underline underline-offset-4 text-white/70 hover:text-gold">Copy</button>
+        </div>
+        <p class="mt-3 text-[11px] text-white/60 leading-snug">
+          Your order is confirmed once payment is received. Card / Paystack available on request.
+        </p>
+      </div>`;
+  }
+
+  return `
+    <div class="rounded-2xl bg-paper border border-line p-4">
+      <p class="text-[9px] uppercase tracking-[0.2em] text-neutral-500 font-black">Pay on delivery</p>
+      <p class="mt-2 text-sm leading-relaxed">
+        Have <b>${money(order.total)}</b> in cash ready when your order arrives.
+      </p>
+      <p class="mt-3 text-[10px] uppercase tracking-[0.18em] text-neutral-500 font-black">Order reference</p>
+      <div class="mt-1 flex items-center gap-2">
+        <span class="text-lg font-black tracking-[0.15em]">${order.id}</span>
+        <button type="button" data-copy="${order.id}"
+                class="text-[10px] font-bold underline underline-offset-4 text-neutral-500 hover:text-ink">Copy</button>
+      </div>
+    </div>`;
+}
+
+function showConfirmation(order) {
+  const main = $('#cartMain');
+  const conf = $('#cartConfirm');
+  if (!main || !conf) return;
+
+  main.classList.add('hidden');
+  conf.classList.remove('hidden');
+
+  const items = order.items.map(l => `
+    <div class="flex justify-between gap-3 py-2 text-sm border-b border-line last:border-0">
+      <div class="min-w-0">
+        <p class="font-bold leading-tight truncate">${esc(l.name)}</p>
+        <p class="text-[11px] text-neutral-500">${l.qty} × ${money(l.unit)} · ${l.tier}</p>
+      </div>
+      <span class="font-extrabold shrink-0">${money(l.lineTotal)}</span>
+    </div>`).join('');
+
+  conf.innerHTML = `
+    <div class="text-center">
+      <div class="mx-auto w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 grid place-items-center">
+        <svg viewBox="0 0 24 24" class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5"/>
+        </svg>
+      </div>
+      <h3 class="mt-4 text-xl font-black">Order received!</h3>
+      <p class="mt-1 text-sm text-neutral-500 leading-relaxed">
+        Your order is <b>pending confirmation</b>. Stock is deducted once our team confirms it.
+      </p>
+    </div>
+
+    <div class="mt-5">${paymentBlock(order)}</div>
+
+    <div class="mt-5 rounded-2xl border border-line p-4">
+      <p class="kicker">Order summary</p>
+      <div class="mt-2">${items}</div>
+      <div class="mt-3 space-y-1 text-sm">
+        <div class="flex justify-between"><span class="text-neutral-500">Subtotal</span><span class="font-bold">${money(order.subtotal)}</span></div>
+        ${order.discount ? `<div class="flex justify-between text-emerald-700"><span>RUBIX discount</span><span class="font-bold">−${money(order.discount)}</span></div>` : ''}
+        <div class="flex justify-between pt-2 border-t border-line text-base font-black"><span>Total</span><span>${money(order.total)}</span></div>
+      </div>
+    </div>
+
+    <a href="${whatsappLink(order)}" target="_blank" rel="noopener"
+       class="mt-4 flex items-center justify-center gap-2 w-full rounded-full bg-[#25D366] text-white py-3.5
+              text-[11px] font-black uppercase tracking-[0.16em] hover:brightness-95 transition">
+      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor">
+        <path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4Z"/>
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/>
+      </svg>
+      Send order summary via WhatsApp
+    </a>
+
+    <button type="button" onclick="closeCart()"
+            class="mt-2 w-full rounded-full border border-line py-3 text-[11px] font-black uppercase tracking-[0.16em] hover:border-ink transition">
+      Continue shopping
+    </button>`;
+}
+
+function placeOrder(e) {
+  e.preventDefault();
+
+  const { lines } = cartTotals();
+  if (!lines.length) { toast('Your cart is empty', 'error'); return; }
+
+  /* stock guard */
+  for (const l of lines) {
+    if (l.qty > l.product.stock) {
+      toast(`Only ${l.product.stock} pcs of ${l.product.name} left`, 'error');
+      return;
+    }
+  }
+
+  const name     = ($('#custName')?.value || '').trim();
+  const phone    = ($('#custPhone')?.value || '').trim();
+  const location = ($('#custLocation')?.value || '').trim();
+  const payment  = document.querySelector('input[name="payment"]:checked')?.value;
+
+  if (name.length < 2)         return toast('Enter your full name', 'error');
+  if (!/^[0-9+\s()-]{9,}$/.test(phone)) return toast('Enter a valid phone / WhatsApp number', 'error');
+  if (location.length < 3)     return toast('Enter your delivery location', 'error');
+  if (!payment)                return toast('Choose a payment method', 'error');
+
+  const order = buildOrder(state.products, {
+    id: newOrderId(),
+    customer: { name, phone, location },
+    items: lines.map(l => ({ productId: l.product.id, qty: l.qty })),
+    rubix: state.cart.rubix,
+    payment,
+    status: 'pending',
+    createdAt: Date.now()
+  });
+
+  state.orders.unshift(order);
+  state.cart = { items: [], rubix: false };
+  save();
+
+  /* reset form fields */
+  $('#orderForm')?.reset();
+
+  renderProducts();
+  updateCartBadge();
+  renderCart();
+  if (adminOpen) renderAdmin();
+
+  showConfirmation(order);
+  toast(`Order ${order.id} created — pending confirmation`);
+}
+
+/* ==================================================================
+   DRAWER OPEN / CLOSE
+   ================================================================== */
+function openCart() {
+  const drawer  = $('#cartDrawer');
+  const overlay = $('#drawerOverlay');
+
+  /* always start on the cart view */
+  $('#cartConfirm')?.classList.add('hidden');
+  $('#cartMain')?.classList.remove('hidden');
+
+  renderCart();
+
+  drawer?.classList.remove('translate-x-full');
+  overlay?.classList.remove('opacity-0', 'pointer-events-none');
+  document.body.classList.add('overflow-hidden');
+}
+
+function closeCart() {
+  const drawer  = $('#cartDrawer');
+  const overlay = $('#drawerOverlay');
+
+  drawer?.classList.add('translate-x-full');
+  overlay?.classList.add('opacity-0', 'pointer-events-none');
+  document.body.classList.remove('overflow-hidden');
+
+  setTimeout(() => {
+    const conf = $('#cartConfirm');
+    if (conf) { conf.classList.add('hidden'); conf.innerHTML = ''; }
+    $('#cartMain')?.classList.remove('hidden');
+    renderCart();
+  }, 320);
+}
+
+/* ==================================================================
+   ADMIN DASHBOARD
+   ================================================================== */
+let adminOpen = false;
+
+function renderAdmin() {
+  const todayKey = new Date().toDateString();
+
+  const soldToday = state.orders.filter(o =>
+    o.status === 'sold' && o.soldAt && new Date(o.soldAt).toDateString() === todayKey
+  );
+  const revenue     = soldToday.reduce((s, o) => s + o.total, 0);
+  const shirtsSold  = soldToday.reduce((s, o) => s + o.shirtCount, 0);
+  const pending     = state.orders.filter(o => o.status === 'pending').length;
+  const rubixOrders = state.orders.filter(o => o.rubix).length;
+
+  /* KPIs */
+  const kpis = $('#kpis');
+  if (kpis) {
+    kpis.innerHTML = `
+      ${kpiCard("Today's revenue", money(revenue), 'from confirmed orders')}
+      ${kpiCard('Shirts sold today', shirtsSold, 'pieces confirmed')}
+      ${kpiCard('Pending orders', pending, 'awaiting confirmation')}
+      ${kpiCard('RUBIX usage', rubixOrders, 'orders using referral')}
+    `;
+  }
+
+  /* Orders */
+  const list = $('#ordersList');
+  if (list) {
+    list.innerHTML = state.orders.length
+      ? state.orders.map(orderCard).join('')
+      : `<div class="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-neutral-500">
+           No orders yet. Place one from the storefront to test the flow.
+         </div>`;
+  }
+
+  const countEl = $('#ordersCount');
+  if (countEl) countEl.textContent = `${state.orders.length} order${state.orders.length === 1 ? '' : 's'}`;
+
+  renderInventory();
+}
+
+function kpiCard(label, value, sub) {
+  return `
+    <div class="rounded-2xl border border-line bg-white p-5">
+      <p class="kicker">${label}</p>
+      <p class="mt-2 text-3xl font-black tracking-tight">${value}</p>
+      <p class="mt-1 text-[11px] text-neutral-500">${sub}</p>
+    </div>`;
+}
+
+function orderCard(o) {
+  const styles = {
+    pending:   'bg-amber-50 text-amber-700 border-amber-200',
+    sold:      'bg-emerald-50 text-emerald-700 border-emerald-200',
+    cancelled: 'bg-neutral-100 text-neutral-500 border-neutral-200'
+  };
+  const labels = { pending: 'Pending', sold: 'Confirmed / Sold', cancelled: 'Cancelled' };
+
+  const items = o.items.map(l => `
+    <li class="flex justify-between gap-3 text-[13px] py-1">
+      <span class="min-w-0 truncate">
+        ${esc(l.name)} <span class="text-neutral-400">× ${l.qty}</span>
+        <span class="pill ml-1 ${l.tier === 'Wholesale' ? 'pill-wholesale' : ''}">${l.tier}</span>
+      </span>
+      <span class="font-bold shrink-0">${money(l.lineTotal)}</span>
+    </li>`).join('');
+
+  return `
+  <div class="rounded-2xl border border-line bg-white p-4 sm:p-5">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="font-black tracking-wide">${o.id}</p>
+          <span class="pill border ${styles[o.status]}">${labels[o.status]}</span>
+          ${o.rubix ? `<span class="pill pill-wholesale">RUBIX</span>` : ''}
+        </div>
+        <p class="mt-1 text-[11px] text-neutral-500">
+          ${new Date(o.createdAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
+          · ${o.payment === 'momo' ? 'Mobile Money' : 'Pay on delivery'}
+        </p>
+      </div>
+
+      <div class="text-right">
+        <p class="text-xl font-black">${money(o.total)}</p>
+        <p class="text-[10px] uppercase tracking-widest text-neutral-400 font-bold">${o.shirtCount} shirt${o.shirtCount === 1 ? '' : 's'}</p>
+      </div>
+    </div>
+
+    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+      <div class="rounded-xl bg-paper/70 p-3">
+        <p class="kicker">Customer</p>
+        <p class="mt-1 text-sm font-extrabold">${esc(o.customer.name)}</p>
+        <p class="text-[12px] text-neutral-600">${esc(o.customer.phone)}</p>
+        <p class="text-[12px] text-neutral-600">${esc(o.customer.location)}</p>
+      </div>
+
+      <div class="rounded-xl bg-paper/70 p-3">
+        <p class="kicker">Items</p>
+        <ul class="mt-1">${items}</ul>
+      </div>
+    </div>
+
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+      <div class="text-[11px] text-neutral-500">
+        Subtotal ${money(o.subtotal)}${o.discount ? ` · RUBIX −${money(o.discount)}` : ''}
+      </div>
+      <div class="flex gap-2">
+        ${o.status === 'pending' ? `
+          <button data-order-action="confirm" data-id="${o.id}"
+                  class="rounded-full bg-ink text-white px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800 transition">
+            Confirm sold
+          </button>
+          <button data-order-action="cancel" data-id="${o.id}"
+                  class="rounded-full border border-line px-4 py-2 text-[10px] font-black uppercase tracking-widest hover:border-red-400 hover:text-red-600 transition">
+            Cancel
+          </button>` : `
+          <span class="text-[10px] uppercase tracking-widest font-black text-neutral-400">
+            ${o.status === 'sold' ? 'Stock deducted' : 'No action'}
+          </span>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderInventory() {
+  const el = $('#inventoryList');
+  if (!el) return;
+
+  el.innerHTML = state.products.map(p => {
+    const pct = p.initial > 0 ? Math.max(0, Math.min(100, (p.stock / p.initial) * 100)) : 0;
+
+    return `
+    <div class="rounded-2xl border border-line bg-white p-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="font-extrabold text-sm">${esc(p.name)}</p>
+          <p class="text-[11px] text-neutral-500">
+            ${p.stock} of ${p.initial} pcs left ·
+            ${p.wholesaleOnly ? 'Wholesale only (MOQ 12)' : `Retail ${money(p.retail)} / Wholesale ${money(p.wholesale)}`}
+          </p>
+          <div class="mt-2 h-1.5 w-44 rounded-full bg-line overflow-hidden">
+            <div class="h-full ${p.stock === 0 ? 'bg-red-500' : pct <= 15 ? 'bg-amber-500' : 'bg-emerald-600'} transition-all"
+                 style="width:${pct}%"></div>
+          </div>
+        </div>
+        <span class="pill ${p.stock === 0 ? 'pill-red' : ''}">${p.stock} in stock</span>
+      </div>
+
+      <div class="mt-3 grid gap-2 sm:grid-cols-3">
+        <div class="flex items-center gap-2">
+          <input type="number" min="1" value="50" data-restock-qty="${p.id}"
+                 class="w-20 rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-ink"
+                 aria-label="Restock quantity for ${esc(p.name)}">
+          <button data-restock="${p.id}"
+                  class="rounded-lg bg-ink text-white px-3 py-1.5 text-[10px] font-black uppercase tracking-widest hover:bg-neutral-800">
+            Restock
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input type="number" min="0" value="${p.stock}" data-setstock-qty="${p.id}"
+                 class="w-20 rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-ink"
+                 aria-label="Set stock for ${esc(p.name)}">
+          <button data-setstock="${p.id}"
+                  class="rounded-lg border border-line px-3 py-1.5 text-[10px] font-black uppercase tracking-widest hover:border-ink">
+            Set stock
+          </button>
+        </div>
+
+        <input type="text" value="${esc(p.restock)}" data-restock-text="${p.id}"
+               placeholder="Restock timeline text"
+               class="rounded-lg border border-line px-3 py-1.5 text-sm outline-none focus:border-ink"
+               aria-label="Restock timeline for ${esc(p.name)}">
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- Admin actions ---------- */
+function confirmOrder(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o || o.status !== 'pending') return;
+
+  for (const l of o.items) {
+    const p = getProduct(l.productId);
+    if (!p || p.stock < l.qty) {
+      toast(`Not enough stock for ${l.name}`, 'error');
+      return;
+    }
+  }
+
+  o.items.forEach(l => {
+    const p = getProduct(l.productId);
+    if (p) p.stock = Math.max(0, p.stock - l.qty);
+  });
+
+  o.status = 'sold';
+  o.soldAt = Date.now();
+
+  save();
+  renderProducts();
+  renderAdmin();
+  updateCartBadge();
+  toast(`Order ${o.id} confirmed · stock deducted`);
+}
+
+function cancelOrder(id) {
+  const o = state.orders.find(x => x.id === id);
+  if (!o || o.status !== 'pending') return;
+  o.status = 'cancelled';
+  save();
+  renderAdmin();
+  toast(`Order ${o.id} cancelled`, 'error');
+}
+
+/* ---------- View switching ---------- */
+function openAdmin() {
+  adminOpen = true;
+  $('#storeView')?.classList.add('hidden');
+  $('#adminView')?.classList.remove('hidden');
+  $('#storeNav')?.classList.add('hidden');
+  const btn = $('#adminToggle');
+  if (btn) btn.textContent = 'View store';
+  renderAdmin();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openStore() {
+  adminOpen = false;
+  $('#adminView')?.classList.add('hidden');
+  $('#storeView')?.classList.remove('hidden');
+  $('#storeNav')?.classList.remove('hidden');
+  const btn = $('#adminToggle');
+  if (btn) btn.textContent = 'Admin';
+  renderProducts();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleAdmin() {
+  adminOpen ? openStore() : openAdmin();
+}
+
+/* ==================================================================
+   EVENT BINDING
+   ================================================================== */
+function bindEvents() {
+
+  /* ---- header / promo ---- */
+  $('#cartBtn')?.addEventListener('click', openCart);
+  $('#closeCartBtn')?.addEventListener('click', closeCart);
+  $('#drawerOverlay')?.addEventListener('click', closeCart);
+  $('#adminToggle')?.addEventListener('click', toggleAdmin);
+  $('#backToStore')?.addEventListener('click', openStore);
+
+  $('#copyRubix')?.addEventListener('click', () => {
+    const code = 'RUBIX';
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(code).then(
+        () => toast('RUBIX copied — paste it in the cart'),
+        () => toast('Code: RUBIX')
+      );
+    } else {
+      toast('Code: RUBIX');
+    }
+  });
+
+  /* ---- product grid: steppers, qty, add ---- */
+  $('#productGrid')?.addEventListener('click', e => {
+    const stepBtn = e.target.closest('[data-step]');
+    if (stepBtn) {
+      const id = stepBtn.dataset.id;
+      const p  = getProduct(id);
+      if (!p) return;
+      const min = p.wholesaleOnly ? TIER_MIN : 1;
+      const cur = cardQty[id] ?? min;
+      const max = Math.max(min, p.stock);
+      const next = Math.max(min, Math.min(max, cur + Number(stepBtn.dataset.step)));
+      cardQty[id] = next;
+      const input = document.querySelector(`[data-qty][data-id="${id}"]`);
+      if (input) input.value = next;
+      return;
+    }
+
+    const addBtn = e.target.closest('[data-add]');
+    if (addBtn) {
+      const id = addBtn.dataset.add;
+      const p  = getProduct(id);
+      const min = p?.wholesaleOnly ? TIER_MIN : 1;
+      addToCart(id, cardQty[id] ?? min);
+    }
+  });
+
+  $('#productGrid')?.addEventListener('change', e => {
+    const input = e.target.closest('[data-qty]');
+    if (!input) return;
+
+    const id = input.dataset.id;
+    const p  = getProduct(id);
+    if (!p) return;
+
+    const min = p.wholesaleOnly ? TIER_MIN : 1;
+    const max = Math.max(min, p.stock);
+    let v = Math.floor(Number(input.value)) || min;
+    v = Math.max(min, Math.min(max, v));
+
+    cardQty[id] = v;
+    input.value = v;
+  });
+
+  /* ---- cart drawer interactions ---- */
+  const drawer = $('#cartDrawer');
+
+  drawer?.addEventListener('click', e => {
+    /* remove line */
+    const rm = e.target.closest('[data-remove]');
+    if (rm) { removeFromCart(rm.dataset.remove); return; }
+
+    /* qty steppers */
+    const stepBtn = e.target.closest('[data-cart-step]');
+    if (stepBtn) {
+      const id = stepBtn.dataset.id;
+      const item = state.cart.items.find(i => i.productId === id);
+      if (item) setCartQty(id, item.qty + Number(stepBtn.dataset.cartStep));
+      return;
+    }
+
+    /* referral */
+    if (e.target.closest('#applyRubix')) { applyRubix(); return; }
+    if (e.target.closest('#removeRubix')) {
+      state.cart.rubix = false;
+      save();
+      renderCart();
+      toast('RUBIX removed');
+      return;
+    }
+
+    /* copy buttons (confirmation view) */
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      const text = copyBtn.dataset.copy;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => toast('Copied: ' + text),
+          () => toast(text)
+        );
+      } else {
+        toast(text);
+      }
+    }
+  });
+
+  drawer?.addEventListener('change', e => {
+    const input = e.target.closest('[data-cart-qty]');
+    if (!input) return;
+    setCartQty(input.dataset.id, input.value);
+  });
+
+  drawer?.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.id === 'rubixInput') {
+      e.preventDefault();
+      applyRubix();
+    }
+  });
+
+  /* ---- checkout submit ---- */
+  $('#orderForm')?.addEventListener('submit', placeOrder);
+
+  /* ---- admin: orders ---- */
+  $('#ordersList')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-order-action]');
+    if (!btn) return;
+    const { orderAction, id } = btn.dataset;
+    if (orderAction === 'confirm') confirmOrder(id);
+    if (orderAction === 'cancel')  cancelOrder(id);
+  });
+
+  /* ---- admin: inventory ---- */
+  $('#inventoryList')?.addEventListener('click', e => {
+    const restockBtn = e.target.closest('[data-restock]');
+    if (restockBtn) {
+      const id = restockBtn.dataset.restock;
+      const p  = getProduct(id);
+      const input = document.querySelector(`[data-restock-qty="${id}"]`);
+      const qty = Math.floor(Number(input?.value) || 0);
+      if (!p || qty <= 0) { toast('Enter a restock quantity', 'error'); return; }
+
+      p.stock += qty;
+      p.initial += qty;
+      save();
+      renderProducts();
+      renderAdmin();
+      toast(`${qty} pcs restocked into ${p.name}`);
+      return;
+    }
+
+    const setBtn = e.target.closest('[data-setstock]');
+    if (setBtn) {
+      const id = setBtn.dataset.setstock;
+      const p  = getProduct(id);
+      const input = document.querySelector(`[data-setstock-qty="${id}"]`);
+      const v = Math.max(0, Math.floor(Number(input?.value) || 0));
+      if (!p) return;
+
+      p.stock = v;
+      if (p.stock > p.initial) p.initial = p.stock;
+      save();
+      renderProducts();
+      renderAdmin();
+      toast(`${p.name} stock set to ${v}`);
+    }
+  });
+
+  $('#inventoryList')?.addEventListener('change', e => {
+    const t = e.target.closest('[data-restock-text]');
+    if (!t) return;
+    const p = getProduct(t.dataset.restockText);
+    if (!p) return;
+    p.restock = t.value.trim() || 'Restock date to be announced';
+    save();
+    renderProducts();
+    toast('Restock timeline updated');
+  });
+
+  /* ---- reset demo ---- */
+  $('#resetDemo')?.addEventListener('click', () => {
+    if (!confirm('Reset all products, orders and stock back to the demo data?')) return;
+    state = seedState();
+    save();
+    cardQty = {};
+    renderProducts();
+    updateCartBadge();
+    renderCart();
+    renderAdmin();
+    toast('Demo data restored');
+  });
+
+  /* ---- ESC closes drawer ---- */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeCart();
+  });
+}
+
+/* ==================================================================
+   INIT
+   ================================================================== */
+function init() {
+  $('#year').textContent = new Date().getFullYear();
+  renderHero();
+  renderProducts();
+  renderCart();
+  updateCartBadge();
+  bindEvents();
+  save();
+}
+
+init();
+</script>
+</body>
+</html>
